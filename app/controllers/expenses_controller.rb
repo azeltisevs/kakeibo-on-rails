@@ -65,6 +65,6 @@ class ExpensesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def expense_params
-      params.expect(expense: [ :target, :amount ])
+      params.expect(expense: [ :target, :amount, :category_id ])
     end
 end
