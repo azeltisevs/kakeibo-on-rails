@@ -23,7 +23,7 @@
 
   <div>
     <%= form.label :category, style: "display: block" %>
-    <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name), include_blank: true %>
+    <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name, @expense&.category&.id), include_blank: true %>
   </div>
 
   <div>
