@@ -3,7 +3,7 @@ class ExpensesController < ApplicationController
 
   # GET /expenses or /expenses.json
   def index
-    @expenses = Expense.all
+    @expenses = Current.user.expenses
   end
 
   # GET /expenses/1 or /expenses/1.json
@@ -22,6 +22,7 @@ class ExpensesController < ApplicationController
   # POST /expenses or /expenses.json
   def create
     @expense = Expense.new(expense_params)
+    @expense.user = Current.user
 
     respond_to do |format|
       if @expense.save
@@ -59,14 +60,14 @@ class ExpensesController < ApplicationController
 
   # GET /expenses/summary
   def summary
-    @summary = Expense.group(:category).sum(:amount)
+    @summary = Current.user.expenses.group(:category).sum(:amount)
   end
 
   private
 
   # Use callbacks to share common setup or constraints between actions.
   def set_expense
-    @expense = Expense.find(params.expect(:id))
+    @expense = Current.user.expenses.find(params.expect(:id))
   end
 
   # Only allow a list of trusted parameters through.
