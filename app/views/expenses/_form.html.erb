@@ -11,22 +11,22 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :target, style: "display: block" %>
-    <%= form.text_field :target %>
+  <div class="mb-3">
+    <%= form.label :target, style: "display: block", class: "form-label" %>
+    <%= form.text_field :target, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :amount, style: "display: block", class: "form-label" %>
+    <%= form.text_field :amount, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :category, style: "display: block", class: "form-label" %>
+    <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name, @expense&.category&.id), { include_blank: true }, { class: "form-select" } %>
   </div>
 
   <div>
-    <%= form.label :amount, style: "display: block" %>
-    <%= form.text_field :amount %>
-  </div>
-
-  <div>
-    <%= form.label :category, style: "display: block" %>
-    <%= form.select :category_id, options_from_collection_for_select(Category.all, :id, :name, @expense&.category&.id), include_blank: true %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>

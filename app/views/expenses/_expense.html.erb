@@ -1,17 +1,17 @@
-<div id="<%= dom_id expense %>">
-  <p>
-    <strong>Target:</strong>
+<tr id="<%= dom_id expense %>">
+  <td class="col">
     <%= expense.target %>
-  </p>
+  </td>
 
-  <p>
-    <strong>Amount:</strong>
+  <td class="col">
     <%= expense.amount %>
-  </p>
+  </td>
 
-  <p>
-    <strong>Category:</strong>
+  <td class="col">
     <%= expense.category.name %>
-  </p>
+  </td>
 
-</div>
+  <td class="col">
+    <%= link_to "Show this expense", expense %>
+  </td>
+</tr>

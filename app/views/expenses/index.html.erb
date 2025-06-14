@@ -4,13 +4,20 @@
 
 <h1>Expenses</h1>
 
-<div id="expenses">
+<table id="expenses" class="table">
+  <thead>
+  <tr>
+    <th scope="col">Target:</th>
+    <th scope="col">Amount:</th>
+    <th scope="col">Category</th>
+    <th scope="col">#</th>
+  </tr>
+  </thead>
+  <tbody>
   <% @expenses.each do |expense| %>
     <%= render expense %>
-    <p>
-      <%= link_to "Show this expense", expense %>
-    </p>
   <% end %>
-</div>
+  </tbody>
+</table>
 
-<%= link_to "New expense", new_expense_path %>
+<%= link_to "New expense", new_expense_path, class: "btn btn-primary" %>
