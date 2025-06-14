@@ -3,7 +3,7 @@ class CategoriesController < ApplicationController
 
   # GET /categories or /categories.json
   def index
-    @categories = Category.all
+    @categories = Current.user.categories
   end
 
   # GET /categories/1 or /categories/1.json
@@ -22,6 +22,7 @@ class CategoriesController < ApplicationController
   # POST /categories or /categories.json
   def create
     @category = Category.new(category_params)
+    @category.user = Current.user
 
     respond_to do |format|
       if @category.save
@@ -58,13 +59,14 @@ class CategoriesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_category
-      @category = Category.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def category_params
-      params.expect(category: [ :name ])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_category
+    @category = Current.user.categories.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def category_params
+    params.expect(category: [:name])
+  end
 end
