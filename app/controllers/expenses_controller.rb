@@ -57,14 +57,20 @@ class ExpensesController < ApplicationController
     end
   end
 
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_expense
-      @expense = Expense.find(params.expect(:id))
-    end
+  # GET /expenses/summary
+  def summary
+    @summary = Expense.group(:category).sum(:amount)
+  end
 
-    # Only allow a list of trusted parameters through.
-    def expense_params
-      params.expect(expense: [ :target, :amount, :category_id ])
-    end
+  private
+
+  # Use callbacks to share common setup or constraints between actions.
+  def set_expense
+    @expense = Expense.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def expense_params
+    params.expect(expense: [:target, :amount, :category_id])
+  end
 end

@@ -1,0 +1,18 @@
+<div>
+  <table class="table">
+    <thead>
+    <tr>
+      <th scope="col">Category</th>
+      <th scope="col">Amount</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @summary.each do |category, amount| %>
+      <tr>
+        <td><%= category.name %></td>
+        <td><%= amount %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "/expenses/summary", to: "expenses#summary"
+
   resources :categories
   resources :expenses
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
