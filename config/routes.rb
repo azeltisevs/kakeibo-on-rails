@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
   get "/expenses/summary", to: "expenses#summary"
 
   resources :categories
